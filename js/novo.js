@@ -387,7 +387,7 @@ function createExerciseEntriesFromPayload(basePayload, dates, automaticPlan = nu
   });
 }
 
-function adicionarExercicio() {
+async function adicionarExercicio() {
   const primaryType = document.getElementById('exType').value;
   const automaticPlan = getRecurringEnabled() ? getAutomaticRecurringPlan(primaryType) : null;
   const payload = {
