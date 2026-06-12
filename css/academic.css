@@ -1,0 +1,630 @@
+/* ===== VERSAO ACADEMICA =====
+   Esta camada final simplifica o visual sem alterar a estrutura principal
+   nem a lógica JavaScript já existente. */
+
+:root {
+  --bg-body: #f3f4f6;
+  --bg-sidebar: #e5e7eb;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #ffffff;
+  --bg-input: #ffffff;
+  --border-color: #cbd5e1;
+  --text-primary: #1f2937;
+  --text-secondary: #475569;
+  --text-muted-theme: #64748b;
+  --brand-accent: #475569;
+  --brand-accent-strong: #334155;
+  --brand-soft: rgba(71, 85, 105, 0.08);
+  --overlay-bg: rgba(15, 23, 42, 0.4);
+  --landing-start: #eef2f7;
+  --landing-end: #eef2f7;
+  --brand-highlight: rgba(71, 85, 105, 0.04);
+  --chart-text: #475569;
+  --chart-grid: rgba(100, 116, 139, 0.18);
+  --shadow-soft: none;
+}
+
+:root[data-theme="dark"] {
+  --bg-body: #eceff3;
+  --bg-sidebar: #dde3ea;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #ffffff;
+  --bg-input: #ffffff;
+  --border-color: #c7d0db;
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --text-muted-theme: #6b7280;
+  --brand-accent: #475569;
+  --brand-accent-strong: #334155;
+  --brand-soft: rgba(71, 85, 105, 0.08);
+  --overlay-bg: rgba(15, 23, 42, 0.4);
+  --landing-start: #eef2f7;
+  --landing-end: #eef2f7;
+  --brand-highlight: rgba(71, 85, 105, 0.04);
+  --chart-text: #475569;
+  --chart-grid: rgba(100, 116, 139, 0.18);
+  --shadow-soft: none;
+}
+
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  transition: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: 0;
+}
+
+.landing {
+  background: var(--bg-body);
+  color: var(--text-primary);
+  padding: 24px 16px;
+}
+
+.landing-shell {
+  max-width: 720px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  padding: 24px 20px;
+  text-align: left;
+}
+
+.landing h1,
+.landing .display-3,
+.landing .text-light,
+.landing .lead,
+.landing-note,
+.landing-badge,
+.landing-metric strong,
+.landing-metric span {
+  color: var(--text-primary) !important;
+}
+
+.landing h1,
+.landing .display-3 {
+  font-size: clamp(1.6rem, 2vw, 2rem);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.landing-badge,
+.landing-metrics,
+.landing-note {
+  display: none !important;
+}
+
+.landing-badge {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  background: #f8fafc;
+  box-shadow: none;
+}
+
+.landing-badge small,
+.landing-note,
+.landing-metric span {
+  color: var(--text-muted-theme) !important;
+}
+
+.landing-metrics {
+  gap: 10px;
+}
+
+.landing-metric {
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: #f8fafc;
+  padding: 14px;
+  backdrop-filter: none;
+}
+
+.brand-mark,
+.brand-mark-lg {
+  width: 30px;
+  height: 30px;
+  border-radius: 2px;
+  background: #e5e7eb;
+  color: var(--brand-accent);
+  box-shadow: none;
+}
+
+.btn,
+.btn-emerald,
+.btn-outline-emerald,
+.btn-outline-light,
+.btn-outline-secondary,
+.btn-outline-danger,
+.btn-outline-info,
+.btn-outline-warning {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+  font-weight: 400;
+}
+
+.btn-emerald {
+  background: #6b7280;
+  border: 1px solid #6b7280;
+  color: #ffffff;
+}
+
+.btn-emerald:hover,
+.btn-emerald:focus {
+  background: #4b5563;
+  border-color: #4b5563;
+}
+
+.card-auth,
+.card,
+.profile-panel,
+.profile-stat-card,
+.metas-form-card,
+.metas-summary-card,
+.meta-card,
+.historico-item,
+.historico-kpi,
+.novo-form-card,
+.novo-preview-card,
+.novo-preview-item,
+.muscle-map-frame,
+.muscle-info-card,
+.profile-summary-card,
+.dashboard-chart-card,
+.dashboard-kpi-card,
+.exercise-card {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+.overlay {
+  backdrop-filter: none;
+}
+
+.card-auth {
+  padding: 20px;
+}
+
+.empty-state {
+  min-height: 140px;
+  border: 1px dashed var(--border-color);
+  border-radius: 2px;
+  background: #f8fafc;
+  padding: 24px 16px;
+}
+
+/* Ícones decorativos foram reduzidos para deixar a apresentação mais sóbria. */
+.empty-state-icon,
+.profile-stat-icon,
+.hist-tag i {
+  display: none !important;
+}
+
+/* Simplificação mais agressiva: reduzimos elementos acessórios para o visual ficar mais básico. */
+.theme-toggle-btn {
+  display: none !important;
+}
+
+
+/* Modo protótipo: escondemos painéis secundários para reduzir densidade visual sem quebrar a navegação. */
+#dashboardSubtitle,
+#histSummaryCards,
+#histSummary,
+#metasSummary,
+.novo-preview-card,
+.profile-summary-card {
+  display: none !important;
+}
+
+#app-dashboard .dashboard-kpi-card:nth-child(n+4) {
+  display: none !important;
+}
+
+.historico-tags span:nth-child(n+4) {
+  display: none !important;
+}
+
+#exerciseCount,
+.profile-completion,
+.profile-quick-grid,
+.profile-panel .small.text-muted {
+  display: none !important;
+}
+
+/* Versão mais amadora: reduz a presença da marca visual. */
+.brand-mark {
+  display: none !important;
+}
+
+.landing-actions {
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 18px !important;
+  margin-top: 24px;
+}
+
+.landing-actions .btn {
+  min-width: 160px;
+  padding: 10px 16px !important;
+}
+
+.sidebar {
+  background: var(--bg-sidebar);
+  transition: width 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar .nav {
+  gap: 4px;
+}
+
+.nav-link {
+  border: 1px solid transparent;
+  border-radius: 2px;
+  padding: 8px 10px;
+  font-weight: 400;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #111827;
+  background: #ffffff;
+  border-color: var(--border-color);
+}
+
+.theme-toggle-btn {
+  background: #ffffff;
+  text-align: center;
+}
+
+.toggle-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 2px !important;
+  box-shadow: none;
+}
+
+.toggle-btn:hover {
+  transform: none;
+}
+
+.main-content {
+  padding: 20px;
+}
+
+.sidebar h4,
+.display-6,
+.display-3 {
+  font-weight: 600 !important;
+}
+
+.dashboard-range-switch,
+.muscle-view-switch {
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.dashboard-chart-grid,
+.muscle-map-layout,
+.novo-layout,
+.metas-layout,
+.profile-layout {
+  grid-template-columns: 1fr !important;
+}
+
+.dashboard-kpi-grid,
+.metas-summary-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.novo-preview-card,
+.profile-summary-card {
+  position: static !important;
+  top: auto !important;
+}
+
+.dashboard-range-btn,
+.muscle-view-btn {
+  color: var(--text-secondary);
+}
+
+.dashboard-range-btn.active,
+.muscle-view-btn.active {
+  color: var(--brand-accent);
+  background: #f1f5f9;
+}
+
+.muscle-chip,
+.recurrence-weekday-option,
+.meta-priority,
+.hist-tag,
+.profile-goal-badge {
+  border-radius: 2px;
+  background: #f8fafc !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border-color) !important;
+}
+
+.muscle-chip.active,
+.recurrence-weekday-option.is-selected {
+  background: #f1f5f9 !important;
+  color: var(--brand-accent) !important;
+}
+
+.muscle-body-bg {
+  fill: transparent !important;
+  stroke: none !important;
+}
+
+.novo-section-toggle,
+.historico-selection-bar,
+.novo-recorrencia-card,
+.recurrence-auto-item,
+.profile-imc-box,
+.quick-metric {
+  background: #f8fafc !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 2px !important;
+}
+
+.novo-section-toggle,
+.profile-summary-card,
+.muscle-map-frame,
+.muscle-info-card,
+.historico-kpi,
+.historico-selection-bar,
+.novo-preview-card,
+.metas-summary-card {
+  background-image: none !important;
+}
+
+.meta-progress,
+.profile-progress {
+  background: #e5e7eb;
+  border: 1px solid var(--border-color);
+}
+
+.exercise-card {
+  cursor: pointer;
+}
+
+.exercise-card:hover {
+  border-color: var(--border-color) !important;
+  transform: none !important;
+}
+
+.exercise-card img,
+.exercise-modal-image {
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: #f8fafc;
+}
+
+.exercise-tags .badge,
+#modalExerciseContent .badge {
+  border-radius: 2px;
+  font-weight: 400;
+}
+
+.badge,
+.badge-easy,
+.badge-medium,
+.badge-hard,
+.bg-info,
+.bg-secondary,
+.bg-success {
+  background: #e5e7eb !important;
+  color: #374151 !important;
+}
+
+.exercise-detail-panel {
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  padding: 12px;
+}
+
+#app-dashboard .dashboard-chart-card,
+#app-historico .historico-item,
+#app-biblioteca .exercise-card,
+#app-metas .meta-card,
+#app-perfil .profile-panel,
+#app-novo .novo-form-card,
+#app-mapa .muscle-map-frame {
+  max-width: 900px;
+}
+
+#app-dashboard .dashboard-chart-card,
+#app-historico .historico-item,
+#app-metas .meta-card {
+  margin-left: 0;
+}
+
+.exercise-detail-panel + .exercise-detail-panel {
+  margin-top: 12px;
+}
+
+.form-control,
+.form-select,
+textarea {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  background: #ffffff !important;
+}
+
+.form-range {
+  accent-color: var(--brand-accent);
+}
+
+.close-btn {
+  color: var(--text-secondary);
+}
+
+.close-btn:hover {
+  color: var(--text-primary);
+}
+
+.text-success,
+:root[data-theme="light"] .landing .text-light,
+:root[data-theme="light"] .text-light,
+:root[data-theme="dark"] .text-light {
+  color: var(--text-secondary) !important;
+}
+
+.progress-bar,
+.bg-success,
+.bg-info {
+  background-color: #64748b !important;
+}
+
+.dashboard-kpi-card strong,
+.metas-summary-card strong,
+.profile-stat-value,
+.historico-kpi strong {
+  font-size: 1rem !important;
+}
+
+.dashboard-kpi-card,
+.historico-item,
+.meta-card,
+.profile-panel,
+.novo-form-card,
+.exercise-card,
+.muscle-map-frame {
+  padding: 12px !important;
+}
+
+.display-6,
+#app-dashboard h1 {
+  font-size: 1.5rem !important;
+}
+
+.lead {
+  font-size: 1rem;
+}
+
+.auth-subtitle,
+.text-muted,
+small {
+  font-size: 0.9rem;
+}
+
+.d-flex.justify-content-between.align-items-center.mb-3,
+.d-flex.flex-wrap.justify-content-between.align-items-center.gap-2.mb-3,
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-3 {
+  gap: 8px !important;
+}
+
+#app-mapa > .d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-3 {
+  align-items: center !important;
+  margin-bottom: 16px !important;
+}
+
+#app-mapa .muscle-view-switch {
+  padding: 4px;
+  border: 1px solid var(--border-color);
+  gap: 4px;
+}
+
+#app-mapa .muscle-view-btn {
+  min-width: 84px;
+  border-radius: 2px;
+  padding: 7px 14px;
+}
+
+#app-mapa .muscle-chip-row {
+  margin-bottom: 18px !important;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  background: #f8fafc;
+}
+
+#app-mapa .muscle-map-layout {
+  grid-template-columns: repeat(2, minmax(220px, 1fr)) 260px !important;
+  gap: 16px !important;
+  align-items: start;
+}
+
+#app-mapa .muscle-panel {
+  display: grid;
+  gap: 10px;
+}
+
+#app-mapa .muscle-panel h5 {
+  margin: 0 !important;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary) !important;
+}
+
+#app-mapa .muscle-map-frame {
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px !important;
+}
+
+#app-mapa .muscle-map {
+  max-width: 240px;
+}
+
+#app-mapa .muscle-info-card {
+  display: block !important;
+  padding: 16px !important;
+  align-self: stretch;
+}
+
+#app-mapa .muscle-selected-name {
+  margin-bottom: 4px !important;
+}
+
+#app-mapa #muscleExercises {
+  margin-top: 20px !important;
+}
+
+canvas {
+  max-height: 260px;
+}
+
+@media (max-width: 768px) {
+  .landing-shell {
+    padding: 24px 18px;
+  }
+
+  .landing-actions {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .sidebar.open {
+    box-shadow: none;
+  }
+
+  .dashboard-kpi-grid,
+  .metas-summary-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #app-mapa .muscle-map-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  #app-mapa .muscle-map-frame {
+    min-height: auto;
+  }
+
+  #app-mapa .muscle-view-switch {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
